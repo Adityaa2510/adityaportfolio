@@ -31,7 +31,7 @@ export const BLOGS = [
     Deploy to Staging
         │
         ▼
- 🔍 Security Scan</code></pre>
+  Security Scan</code></pre>
       <p>At first glance, this pipeline appears efficient. The application compiles successfully, automated tests pass, the Docker image is built, and deployment begins. Only after all of these steps does the security scanner start analyzing the application.</p>
       <p>Imagine the Docker image contains a critical OpenSSL vulnerability or an outdated package with a known remote code execution (RCE) exploit. The vulnerability has already traveled through the pipeline before the scan identifies it.</p>
       <p>This delay introduces several problems:</p>
@@ -175,67 +175,176 @@ jobs:
       <p>The most secure software isn't the one that finds vulnerabilities in production — it's the one that never allows them to reach production in the first place.</p>
     `
   },
+  
   {
-    date: "12.MAY.2026",
-    title: "The Shift-Left Paradigm in CI/CD",
-    description: "How to effectively integrate tools like Trivy and SonarQube directly into GitHub Actions without bottlenecking developer velocity.",
-    tags: ["CI/CD", "DevSecOps", "Automation"],
-    readTime: "6 MIN READ",
-    isMedium: false,
-    content: `
-      <h2>The Vulnerability Window</h2>
-      <p>In traditional CI/CD setups, security is often treated as an afterthought. We build, we test, we deploy, and <em>then</em> we scan. This creates a critical vulnerability window where compromised dependencies or misconfigured containers can slip into staging—or worse, production.</p>
-      <blockquote>"Security at the speed of DevOps requires integrating tools directly into the environments where developers already live. If it isn't automated, it isn't secure."</blockquote>
-      <h2>Enter Trivy</h2>
-      <p>By integrating tools like Aqua Security's Trivy directly into GitHub Actions, we enforce a zero-trust policy at the commit level. If an image contains a CVE with a HIGH or CRITICAL severity, the build fails immediately.</p>
-      <pre><code>name: Security Scan
-on: [push]
-jobs:
-  trivy-scan:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v2
-      - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@master
-        with:
-          image-ref: 'my-registry/my-app:\${{ github.sha }}'
-          format: 'table'
-          exit-code: '1'
-          severity: 'CRITICAL,HIGH'</code></pre>
-      <p>This simple YAML snippet completely fundamentally changes the security posture of an engineering team. It shifts the responsibility of security to the left, catching flaws before they are ever compiled into a deployable artifact.</p>
-    `
-  },
-  {
-    date: "03.MAR.2026",
+    date: "21.JUL.2026",
     title: "Zero-Trust Architecture: A Practical Guide",
     description: "Implementing identity-aware proxying and micro-segmentation across multi-cloud infrastructure using HashiCorp Vault.",
     tags: ["Zero-Trust", "AWS", "Vault"],
     readTime: "10 MIN READ",
     isMedium: true,
-    url: "https://medium.com/@alexmercer/zero-trust"
+    url: "https://medium.com/@adityapatro2510/zero-trust-architecture-why-inside-the-network-stopped-being-good-enough-4e17002973f3"
   },
   {
     date: "24.JUN.2026",
-    title: "Hardening Kubernetes Clusters in 2026",
-    description: "A deep dive into advanced eBPF-based security monitoring and zero-day threat mitigation in modern K8s environments.",
-    tags: ["Kubernetes", "eBPF", "Security"],
+    title: "Hardening Kubernetes Clusters in 2026: eBPF, Runtime Security, and Zero-Day Defense",
+    description: "Why runtime security is shifting to agentless, kernel-native observability — and how eBPF lets Kubernetes clusters detect and respond to zero-day attacks in milliseconds.",
+    tags: ["Kubernetes", "eBPF", "Runtime Security", "DevSecOps", "Cloud Native", "Linux Kernel"],
     readTime: "8 MIN READ",
     isMedium: false,
     content: `
-      <h2>The eBPF Revolution</h2>
-      <p>Traditional sidecar proxies and kernel modules are becoming obsolete. With the rise of eBPF (Extended Berkeley Packet Filter), we can now run sandboxed programs directly within the operating system kernel.</p>
-      <blockquote>"Security observability must be agentless and kernel-native. Anything else introduces unacceptable latency and blind spots."</blockquote>
-      <h2>Zero-Day Threat Mitigation</h2>
-      <p>By hooking directly into syscalls, we can instantly detect anomalous behavior—like unexpected privilege escalation or unauthorized file access—before the malicious payload even finishes executing.</p>
-      <pre><code>// Example eBPF probe for detecting unauthorized execve
+      <h2>Introduction</h2>
+      <p>Containers have transformed modern application deployment, but they have also expanded the attack surface of cloud-native environments. While organizations invest heavily in securing container images, CI/CD pipelines, and Kubernetes manifests, many attacks occur <strong>after</strong> a workload has already been deployed.</p>
+      <p>Traditional runtime security solutions often rely on sidecar containers, kernel modules, or heavyweight monitoring agents. Although effective in some scenarios, these approaches consume additional resources, increase operational complexity, and may fail to detect attacks quickly enough to prevent damage.</p>
+      <p>In 2026, runtime security is evolving toward a more efficient approach — <strong>eBPF (Extended Berkeley Packet Filter)</strong>. By executing sandboxed programs directly within the Linux kernel, eBPF enables deep system observability with minimal overhead, allowing security teams to detect and respond to threats in real time.</p>
+      <blockquote>"Security observability must be agentless and kernel-native. Anything else introduces unnecessary latency and leaves critical blind spots."</blockquote>
+
+      <h2>The Evolution of Kubernetes Security</h2>
+      <p>For years, Kubernetes security has focused primarily on preventive controls:</p>
+      <ul>
+        <li>Image vulnerability scanning</li>
+        <li>Admission controllers</li>
+        <li>Role-Based Access Control (RBAC)</li>
+        <li>Network Policies</li>
+        <li>Pod Security Standards</li>
+        <li>Secrets management</li>
+      </ul>
+      <p>These controls are essential, but they only protect workloads <strong>before deployment</strong>. Once an application is running, attackers may exploit:</p>
+      <ul>
+        <li>Zero-day vulnerabilities</li>
+        <li>Misconfigured containers</li>
+        <li>Privilege escalation</li>
+        <li>Container escape techniques</li>
+        <li>Unauthorized process execution</li>
+        <li>Suspicious network communication</li>
+      </ul>
+      <p>Static security controls alone cannot detect these runtime threats. Organizations now require continuous visibility into everything occurring inside the cluster.</p>
+
+      <h2>Enter eBPF</h2>
+      <p>Extended Berkeley Packet Filter (eBPF) is one of the most significant innovations in the Linux ecosystem. Originally designed for high-performance packet filtering, eBPF has evolved into a programmable runtime capable of safely executing custom programs directly within the Linux kernel.</p>
+      <p>Unlike traditional monitoring agents, eBPF does not require modifying application code or injecting sidecars into every pod. Instead, it observes kernel events as they occur — enabling near real-time visibility into:</p>
+      <ul>
+        <li>System calls</li>
+        <li>Network traffic</li>
+        <li>File operations</li>
+        <li>Process creation</li>
+        <li>Memory activity</li>
+        <li>DNS requests</li>
+        <li>Container lifecycle events</li>
+      </ul>
+      <p>Because eBPF runs inside the kernel, it delivers deep observability while maintaining extremely low performance overhead.</p>
+
+      <h2>Why Runtime Security Matters</h2>
+      <p>Imagine an attacker successfully exploits a Remote Code Execution (RCE) vulnerability inside a container. The attacker immediately attempts to:</p>
+      <ul>
+        <li>Spawn a new shell</li>
+        <li>Download malicious payloads</li>
+        <li>Modify sensitive system files</li>
+        <li>Escalate privileges</li>
+        <li>Establish persistence</li>
+        <li>Connect to an external command-and-control server</li>
+      </ul>
+      <p>Traditional monitoring tools may identify these activities seconds — or even minutes — later. With eBPF, these kernel events are observed the moment they occur, enabling security platforms to respond before the attack fully executes.</p>
+
+      <h2>Detecting Zero-Day Attacks with eBPF</h2>
+      <p>One of the most powerful capabilities of eBPF is its ability to hook directly into Linux system calls. Every process execution, file access, or network connection ultimately passes through the kernel, so monitoring these events gives security teams complete runtime visibility.</p>
+      <p>A simplified example of an eBPF program monitoring the <code>execve()</code> system call:</p>
+      <pre><code>// Example eBPF probe for monitoring execve()
+
 SEC("kprobe/sys_execve")
-int bpf_prog1(struct pt_regs *ctx) {
-    char fmt[] = "execve called\\n";
-    bpf_trace_printk(fmt, sizeof(fmt));
+int detect_execve(struct pt_regs *ctx)
+{
+    char msg[] = "Process execution detected\\n";
+    bpf_trace_printk(msg, sizeof(msg));
+
     return 0;
 }</code></pre>
-      <p>This allows us to drop malicious network packets or kill compromised containers in microseconds, creating a self-healing Kubernetes cluster.</p>
+      <p>Whenever a process invokes the <code>execve()</code> system call, this probe executes inside the kernel. Production-grade security platforms extend this concept much further by:</p>
+      <ul>
+        <li>Detecting privilege escalation</li>
+        <li>Identifying suspicious shell execution</li>
+        <li>Monitoring unauthorized binaries</li>
+        <li>Tracking unexpected parent-child process relationships</li>
+        <li>Detecting container escape attempts</li>
+      </ul>
+      <p>The result is continuous runtime monitoring without modifying the application itself.</p>
+
+      <h2>Runtime Threat Detection Workflow</h2>
+      <p>The security pipeline within a Kubernetes cluster now extends beyond deployment:</p>
+      <pre><code>Application Running
+        │
+        ▼
+ Linux Kernel Events
+        │
+        ▼
+     eBPF Hooks
+        │
+        ▼
+ Runtime Security Engine
+        │
+   ┌────┴──────┐
+   │           │
+ Normal      Suspicious Activity
+ Activity          │
+   │               ▼
+ Continue    Automated Response
+                   │
+        ┌──────────┴──────────┐
+        │                     │
+ Kill Container      Block Network Traffic</code></pre>
+      <p>Rather than waiting for log aggregation or scheduled scans, the kernel itself becomes the first line of defense.</p>
+
+      <h2>Automated Threat Response</h2>
+      <p>Detection alone is no longer sufficient. Modern Kubernetes security platforms use eBPF to automate incident response in real time, including:</p>
+      <ul>
+        <li>Blocking malicious network connections</li>
+        <li>Terminating compromised containers</li>
+        <li>Preventing unauthorized process execution</li>
+        <li>Isolating affected pods</li>
+        <li>Alerting Security Operations Centers (SOC)</li>
+        <li>Capturing forensic evidence</li>
+        <li>Recording runtime events for compliance</li>
+      </ul>
+      <p>Because these responses occur immediately after suspicious behavior is detected, attackers have significantly less time to establish persistence or move laterally across the cluster.</p>
+
+      <h2>Modern eBPF Security Ecosystem</h2>
+      <p>Several cloud-native security platforms leverage eBPF to provide runtime protection for Kubernetes workloads.</p>
+      <table>
+        <thead>
+          <tr><th>Tool</th><th>Primary Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Cilium</td><td>eBPF-powered networking, security, and observability</td></tr>
+          <tr><td>Tetragon</td><td>Runtime security and process visibility</td></tr>
+          <tr><td>Falco (eBPF Driver)</td><td>Runtime threat detection</td></tr>
+          <tr><td>Pixie</td><td>Application observability</td></tr>
+          <tr><td>Inspektor Gadget</td><td>Kubernetes debugging and diagnostics</td></tr>
+          <tr><td>Tracee</td><td>Runtime malware and anomaly detection</td></tr>
+        </tbody>
+      </table>
+      <p>These tools provide kernel-level telemetry without relying on intrusive monitoring agents or complex sidecar deployments.</p>
+
+      <h2>Benefits of Kernel-Native Security</h2>
+      <ul>
+        <li>Minimal performance overhead</li>
+        <li>Agentless architecture</li>
+        <li>Deep kernel-level visibility</li>
+        <li>Real-time threat detection</li>
+        <li>Faster incident response</li>
+        <li>Reduced operational complexity</li>
+        <li>Improved scalability across large Kubernetes clusters</li>
+        <li>Enhanced forensic capabilities</li>
+      </ul>
+      <p>As Kubernetes environments continue to grow, these capabilities become increasingly valuable for maintaining both security and operational efficiency.</p>
+
+      <h2>Looking Ahead</h2>
+      <p>Runtime security is rapidly becoming a foundational component of cloud-native infrastructure. Future advancements in eBPF are expected to enable more intelligent policy enforcement, AI-assisted anomaly detection, and deeper integration with Kubernetes-native security platforms.</p>
+      <p>Rather than relying solely on preventive controls, modern clusters will continuously observe workload behavior and automatically respond to suspicious activity as it occurs.</p>
+
+      <h2>Final Thoughts</h2>
+      <p>Hardening a Kubernetes cluster is no longer limited to securing images, enforcing RBAC, or applying network policies. While these controls remain essential, they provide only part of the security picture.</p>
+      <p>eBPF represents a shift toward <strong>continuous, kernel-native runtime protection</strong>, allowing organizations to detect and mitigate threats with unprecedented speed and visibility.</p>
+      <p>By combining preventive controls with real-time runtime monitoring, security teams can build Kubernetes environments that are not only resilient but capable of identifying and responding to attacks in milliseconds. In the era of cloud-native computing, the strongest defense is no longer static — it is intelligent, adaptive, and deeply integrated into the operating system itself.</p>
     `
   }
 ];

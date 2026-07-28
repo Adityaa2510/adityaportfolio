@@ -204,9 +204,9 @@ export default function App() {
                 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}
                 className="text-6xl md:text-8xl font-black tracking-tighter text-white uppercase leading-[0.9]"
               >
-                ALEX<br/>
+                ADITYA<br/>
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D2FF00] to-white">
-                  MERCER
+                  PATRO
                 </span>
               </motion.h1>
               
@@ -274,7 +274,7 @@ export default function App() {
 
                       {/* Red Paper Wrap / Eye Slash with WANTED text (Appears on Hover) */}
                       <div className="absolute top-[35%] -left-[10%] w-[120%] h-10 bg-[#ff0033] -rotate-[10deg] opacity-0 group-hover/photo:opacity-90 transition-all duration-300 scale-x-0 group-hover/photo:scale-x-100 origin-left z-10 flex flex-col justify-center items-center shadow-[0_0_15px_rgba(255,0,51,0.8)] pointer-events-none">
-                         <span className="font-black text-black text-sm tracking-[0.3em] uppercase drop-shadow-[0_1px_1px_rgba(255,255,255,0.3)]">WANTED</span>
+                         <span className="font-black text-black text-sm tracking-[0.3em] uppercase drop-shadow-[0_1px_1px_rgba(255,255,255,0.3)]">HIRE ME</span>
                       </div>
                       
                       {/* Scanline Overlay */}
@@ -282,7 +282,7 @@ export default function App() {
                     </div>
 
                     <LokiName />
-                    <div className="font-mono text-[#D2FF00] uppercase text-[10px] tracking-widest mt-2">Clearance: Level 5</div>
+                    <div className="font-mono text-[#D2FF00] uppercase text-[10px] tracking-widest mt-2"></div>
                   </div>
 
                   <div className="mt-8">
@@ -503,7 +503,7 @@ export default function App() {
               className="mb-16 flex items-center gap-4"
             >
               <BookOpen className="w-8 h-8 text-[#D2FF00]" />
-              <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter">Operator Logs</h2>
+              <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter">PERSONAL BLOG </h2>
               <div className="flex-1 h-px bg-gradient-to-r from-[#2D2D2D] to-transparent ml-4" />
             </motion.div>
 
@@ -566,7 +566,7 @@ export default function App() {
               className="mb-16 flex items-center gap-4"
             >
               <Send className="w-8 h-8 text-[#D2FF00]" />
-              <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter">Establish Link</h2>
+              <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter">Contact Link</h2>
               <div className="flex-1 h-px bg-gradient-to-r from-[#2D2D2D] to-transparent ml-4" />
             </motion.div>
 
@@ -583,17 +583,17 @@ export default function App() {
                 </div>
                 
                 <div className="flex-1 w-full space-y-4">
-                  <a href="mailto:contact@example.com" className="flex items-center gap-4 p-4 border border-[#2D2D2D] bg-[#121414] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors group cursor-pointer">
+                  <a href="mailto:" className="flex items-center gap-4 p-4 border border-[#2D2D2D] bg-[#121414] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors group cursor-pointer">
                     <Mail className="w-5 h-5 text-[#c6c6c6] group-hover:text-[#D2FF00]" />
-                    <div className="font-mono text-[12px] tracking-widest uppercase">contact@example.com</div>
+                    <div className="font-mono text-[12px] tracking-widest uppercase">contact@adityapatro.com</div>
                   </a>
-                  <a href="https://github.com/alexmercer" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-4 border border-[#2D2D2D] bg-[#121414] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors group cursor-pointer">
+                  <a href="https://github.com/Adityaa2510" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-4 border border-[#2D2D2D] bg-[#121414] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors group cursor-pointer">
                     <Github className="w-5 h-5 text-[#c6c6c6] group-hover:text-[#D2FF00]" />
-                    <div className="font-mono text-[12px] tracking-widest uppercase">github.com/alexmercer</div>
+                    <div className="font-mono text-[12px] tracking-widest uppercase">github.com/adityapatro</div>
                   </a>
-                  <a href="https://linkedin.com/in/alexmercer" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-4 border border-[#2D2D2D] bg-[#121414] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors group cursor-pointer">
+                  <a href="https://www.linkedin.com/in/aditya-patro-abp27707506/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-4 border border-[#2D2D2D] bg-[#121414] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors group cursor-pointer">
                     <Linkedin className="w-5 h-5 text-[#c6c6c6] group-hover:text-[#D2FF00]" />
-                    <div className="font-mono text-[12px] tracking-widest uppercase">linkedin.com/in/alexmercer</div>
+                    <div className="font-mono text-[12px] tracking-widest uppercase">linkedin.com/in/adityapatro</div>
                   </a>
                 </div>
               </motion.div>

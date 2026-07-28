@@ -8,7 +8,7 @@ export const PROJECTS = [
     description: "Designed and implemented a scalable, zero-trust network topology across AWS and Azure using Terraform and HashiCorp Vault.",
     tech: ["AWS", "Terraform", "Vault", "Python"],
     icon: <Cloud className="w-6 h-6" />,
-    github: "https://github.com/alexmercer/zero-trust-cloud",
+    github: "https://github.com/Adityaa2510/NETSCOPE.git",
     live: "https://zero-trust-demo.example.com"
   },
   {
@@ -16,22 +16,15 @@ export const PROJECTS = [
     description: "Built a CI/CD pipeline integration that automatically scans Kubernetes manifests and container images for vulnerabilities before deployment.",
     tech: ["Kubernetes", "Trivy", "GitHub Actions", "Go"],
     icon: <Shield className="w-6 h-6" />,
-    github: "https://github.com/alexmercer/k8s-sec-scanner"
+    github: "https://github.com/Adityaa2510/Cloud-Price-platform.git"
   },
   {
     title: "Real-time SIEM Dashboard",
     description: "Developed a centralized logging and monitoring solution processing 1M+ events/day with real-time alerting for security anomalies.",
     tech: ["ELK Stack", "Grafana", "React", "Node.js"],
     icon: <Activity className="w-6 h-6" />,
-    github: "https://github.com/alexmercer/siem-dashboard",
+    github: "https://github.com/Adityaa2510/AMSHunt.git",
     live: "https://siem-dashboard.example.com"
   },
-  {
-    title: "Real-time SIEM Dashboard",
-    description: "Developed a centralized logging and monitoring solution processing 1M+ events/day with real-time alerting for security anomalies.",
-    tech: ["ELK Stack", "Grafana", "React", "Node.js"],
-    icon: <Activity className="w-6 h-6" />,
-    github: "https://github.com/alexmercer/siem-dashboard",
-    live: "https://siem-dashboard.example.com"
-  }
+  
 ];
