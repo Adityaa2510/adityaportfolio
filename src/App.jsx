@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
-  Terminal, Shield, Lock, Cpu,
+  Terminal, Shield, Cpu, Download,
   Github, Linkedin, Mail, ChevronRight,
   ExternalLink, Activity, Database, User, Crosshair,
   Award, Send, BookOpen
@@ -222,12 +222,19 @@ export default function App() {
                 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 }}
                 className="flex flex-wrap gap-4 pt-4"
               >
-                <button className="px-8 py-4 bg-[#D2FF00] text-black font-bold uppercase tracking-widest text-[12px] hover:bg-white transition-colors flex items-center gap-3 shadow-[0_0_20px_rgba(210,255,0,0.3)] hover:shadow-[0_0_35px_rgba(210,255,0,0.6)] cursor-pointer">
-                  <Lock className="w-4 h-4" /> Initiate Scan
-                </button>
-                <button className="px-8 py-4 bg-transparent border border-[#2D2D2D] text-white font-bold uppercase tracking-widest text-[12px] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors flex items-center gap-3 cursor-pointer">
+                <a 
+                  href="/resume.pdf" 
+                  download="Aditya_Patro_Resume.pdf"
+                  className="px-8 py-4 bg-[#D2FF00] text-black font-bold uppercase tracking-widest text-[12px] hover:bg-white transition-colors flex items-center gap-3 shadow-[0_0_20px_rgba(210,255,0,0.3)] hover:shadow-[0_0_35px_rgba(210,255,0,0.6)] cursor-pointer"
+                >
+                  <Download className="w-4 h-4" /> Download Resume
+                </a>
+                <a 
+                  href="#blogs"
+                  className="px-8 py-4 bg-transparent border border-[#2D2D2D] text-white font-bold uppercase tracking-widest text-[12px] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors flex items-center gap-3 cursor-pointer"
+                >
                   View Logs <ChevronRight className="w-4 h-4" />
-                </button>
+                </a>
               </motion.div>
             </div>
             
