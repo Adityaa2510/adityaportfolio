@@ -223,7 +223,7 @@ export default function App() {
                 className="flex flex-wrap gap-4 pt-4"
               >
                 <a 
-                  href="/AdityaParto_Resume.pdf" 
+                  href="/AdityaPatro_Resume.pdf" 
                   download="Aditya_Patro_Resume.pdf"
                   className="px-8 py-4 bg-[#D2FF00] text-black font-bold uppercase tracking-widest text-[12px] hover:bg-white transition-colors flex items-center gap-3 shadow-[0_0_20px_rgba(210,255,0,0.3)] hover:shadow-[0_0_35px_rgba(210,255,0,0.6)] cursor-pointer"
                 >
