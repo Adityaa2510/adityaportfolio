@@ -44,7 +44,7 @@ export default function App() {
   const { scrollYProgress, scrollY } = useScroll();
   const heroY = useTransform(scrollY, [0, 800], [0, 200]);
   const heroOpacity = useTransform(scrollY, [0, 600], [1, 0]);
-
+  const [location, setLocation] = useState("LOADING...");
   // Scroll Progress Listener for Blog Prompt
   useEffect(() => {
     const unsubscribe = scrollYProgress.on("change", (latest) => {
@@ -56,6 +56,16 @@ export default function App() {
     });
     return () => unsubscribe();
   }, [scrollYProgress]);
+
+  useEffect(() => {
+    fetch("https://ipapi.co/json/")
+      .then((res) => res.json())
+      .then((data) => {
+        setLocation(`${data.city.toUpperCase()}_${data.country_code}`);
+      })
+      .catch(() => setLocation("UNKNOWN"));
+  }, []);
+
 
   useEffect(() => {
     setTime(new Date().toLocaleTimeString('en-US', { hour12: false }));
@@ -87,9 +97,14 @@ export default function App() {
       
       {/* Global Viewport HUD Frame */}
       <div className="fixed inset-0 z-50 pointer-events-none border-[8px] border-[#121414]/50 mix-blend-overlay hidden md:block" />
+
       <div className="fixed top-24 left-4 z-50 pointer-events-none text-[#D2FF00] font-mono text-[10px] opacity-50 flex-col gap-1 hidden xl:flex">
-        <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-[#D2FF00] animate-pulse"/> REC_ACTIVE</span>
-        <span>{time} // BHIWANDI_IN</span>
+        <span className="flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#D2FF00] animate-pulse" />
+          REC_ACTIVE
+        </span>
+
+        <span>{time} // {location}</span>
       </div>
 
       {/* Draggable Operator Widget */}
@@ -592,9 +607,16 @@ export default function App() {
                 </div>
                 
                 <div className="flex-1 w-full space-y-4">
-                  <a href="mailto:" className="flex items-center gap-4 p-4 border border-[#2D2D2D] bg-[#121414] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors group cursor-pointer">
+                  <a
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=adityapatro2510@gmail.com&su=Portfolio%20Inquiry&body=Hi%20Aditya,"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-4 p-4 border border-[#2D2D2D] bg-[#121414] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors group"
+                  >
                     <Mail className="w-5 h-5 text-[#c6c6c6] group-hover:text-[#D2FF00]" />
-                    <div className="font-mono text-[12px] tracking-widest uppercase">contact@adityapatro.com</div>
+                    <div className="font-mono text-[12px] tracking-widest">
+                      adityapatro2510@gmail.com
+                    </div>
                   </a>
                   <a href="https://github.com/Adityaa2510" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-4 border border-[#2D2D2D] bg-[#121414] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors group cursor-pointer">
                     <Github className="w-5 h-5 text-[#c6c6c6] group-hover:text-[#D2FF00]" />
