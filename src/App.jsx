@@ -270,9 +270,9 @@ export default function App() {
                   <div className="text-center flex-1 flex flex-col justify-center items-center relative">
                     {/* Anime Avatar Container */}
                     <div className="w-full max-w-[180px] aspect-[3/4] bg-zinc-900 mb-6 overflow-hidden relative group/photo shadow-[0_0_20px_rgba(0,0,0,0.5)] border border-[#00FF41]/30 cursor-pointer">
-                      <img 
-                        src="https://api.dicebear.com/10.x/toon-head/svg?scale=0.95&translateX=0&borderRadius=3&translateY=-12&beardVariant=fullBeard&clothesVariant=shirt&eyebrowsVariant=happy&eyesVariant=happy&hairVariant=undercut&mouthVariant=laugh&rearHairVariant=&seed=Felix" 
-                        alt="Operator Avatar" 
+                      <img
+                        src="/profile.png"
+                        alt="Hunter Adi"
                         className="absolute inset-0 w-full h-full object-cover transition-all duration-300 group-hover/photo:scale-110 group-hover/photo:grayscale"
                       />
                       
