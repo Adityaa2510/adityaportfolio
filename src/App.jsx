@@ -281,7 +281,9 @@ export default function App() {
 
                       {/* Red Paper Wrap / Eye Slash with WANTED text (Appears on Hover) */}
                       <div className="absolute top-[35%] -left-[10%] w-[120%] h-10 bg-[#ff0033] -rotate-[10deg] opacity-0 group-hover/photo:opacity-90 transition-all duration-300 scale-x-0 group-hover/photo:scale-x-100 origin-left z-10 flex flex-col justify-center items-center shadow-[0_0_15px_rgba(255,0,51,0.8)] pointer-events-none">
-                         <span className="font-black text-black text-sm tracking-[0.3em] uppercase drop-shadow-[0_1px_1px_rgba(255,255,255,0.3)]">HIRE ME</span>
+                        <span className="font-black text-black text-sm tracking-[0.3em] uppercase drop-shadow-[0_1px_1px_rgba(255,255,255,0.3)]">
+                          Let's Build Together
+                        </span>
                       </div>
                       
                       {/* Scanline Overlay */}
