@@ -16,14 +16,14 @@ export const PROJECTS = [
     description: "Built a CI/CD pipeline integration that automatically scans Kubernetes manifests and container images for vulnerabilities before deployment.",
     tech: ["Kubernetes", "Trivy", "GitHub Actions", "Go"],
     icon: <Shield className="w-6 h-6" />,
-    github: "https://github.com/Adityaa2510/Cloud-Price-platform.git"
+    github: "https://github.com/Adityaa2510/AMSHunt.git"
   },
   {
     title: "Real-time SIEM Dashboard",
     description: "Developed a centralized logging and monitoring solution processing 1M+ events/day with real-time alerting for security anomalies.",
     tech: ["ELK Stack", "Grafana", "React", "Node.js"],
     icon: <Activity className="w-6 h-6" />,
-    github: "https://github.com/Adityaa2510/AMSHunt.git",
+    github: "https://github.com/Adityaa2510/siem-dashboard-module.git",
     live: "https://siem-dashboard.example.com"
   },
   
