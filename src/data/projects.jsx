@@ -4,17 +4,17 @@ import { Cloud, Shield, Activity } from 'lucide-react';
 
 export const PROJECTS = [
   {
-    title: "Zero-Trust Cloud Architecture",
-    description: "Designed and implemented a scalable, zero-trust network topology across AWS and Azure using Terraform and HashiCorp Vault.",
-    tech: ["AWS", "Terraform", "Vault", "Python"],
+    title: "NetScope — Chrome DevTools Security Extension",
+    description: " Developed a Manifest V3 Chrome DevTools extension that passively analyzes a web application's network traffic",
+    tech: ["React", "TypeScript" ,"Vite" ,"Zustand"],
     icon: <Cloud className="w-6 h-6" />,
     github: "https://github.com/Adityaa2510/NETSCOPE.git",
     live: "https://zero-trust-demo.example.com"
   },
   {
-    title: "Automated K8s Security Scanner",
-    description: "Built a CI/CD pipeline integration that automatically scans Kubernetes manifests and container images for vulnerabilities before deployment.",
-    tech: ["Kubernetes", "Trivy", "GitHub Actions", "Go"],
+    title: "AMSHunt — Attack Surface Management Platform",
+    description: " Built a self-hosted Attack Surface Management (ASM) platform automating reconnaissance, asset discovery, technology fingerprinting, vulnerability scanning, and reporting.",
+    tech: ["React", "FastAPI", "PostgreSQL", "Docker ", "Celery", "Redis"],
     icon: <Shield className="w-6 h-6" />,
     github: "https://github.com/Adityaa2510/AMSHunt.git"
   },
@@ -27,4 +27,12 @@ export const PROJECTS = [
     live: "https://siem-dashboard.example.com"
   },
   
+  {
+    title: "Multi-Cloud Cost Governance Platform",
+    description: "Built a FastAPI platform that prices infrastructure across Azure, AWS, and GCP from uploaded Terraform or Kubernetes manifests, with a migration and hybrid-allocation engine, waste/security detection, and a CI bot that blocks cost-regressing pull requests.",
+    tech: ["FastAPI", "Python", "Docker", "Tailwind CSS"],
+    icon: <Cloud className="w-6 h-6" />,
+    github: "https://github.com/Adityaa2510/Cloud-Price-platform.git",
+    live: "https://cloud-cost-platform.com"
+  }
 ];
