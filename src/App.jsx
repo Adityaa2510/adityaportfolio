@@ -141,7 +141,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div 
             className="flex items-center gap-2 font-mono text-[#D2FF00] font-bold text-xl tracking-tighter uppercase cursor-pointer"
-            onClick={() => { setCurrentView('home'); window.scrollTo(0,0); }}
+            onClick={() => { window.open('https://youtu.be/XMEXPkPmmq0?si=kpGYU_YFM0pzqRCs', '_blank'); setCurrentView('home'); window.scrollTo(0,0); }}
           >
             <Shield className="w-6 h-6" />
             <span>ROOT@<span className="text-white">DEVSECOPS</span></span>
