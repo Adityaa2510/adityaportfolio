@@ -16,22 +16,7 @@ export const BLOGS = [
 
       <h2>The Vulnerability Window</h2>
       <p>Consider a typical CI/CD workflow used by many development teams.</p>
-      <pre><code>Developer Pushes Code
-        │
-        ▼
-      Build
-        │
-        ▼
-   Unit Testing
-        │
-        ▼
- Docker Image Build
-        │
-        ▼
-    Deploy to Staging
-        │
-        ▼
-  Security Scan</code></pre>
+      <img src="/traditional-pipeline-vulnerability-detected.png" alt="Diagram of the traditional CI/CD pipeline showing code push, build, unit testing, Docker image build, and deployment to staging, followed by a security scan that runs too late and only detects vulnerabilities after the risk has already reached staging and production" />
       <p>At first glance, this pipeline appears efficient. The application compiles successfully, automated tests pass, the Docker image is built, and deployment begins. Only after all of these steps does the security scanner start analyzing the application.</p>
       <p>Imagine the Docker image contains a critical OpenSSL vulnerability or an outdated package with a known remote code execution (RCE) exploit. The vulnerability has already traveled through the pipeline before the scan identifies it.</p>
       <p>This delay introduces several problems:</p>
@@ -46,21 +31,7 @@ export const BLOGS = [
 
       <h2>What Is Shift-Left Security?</h2>
       <p>Shift-Left Security is a DevSecOps practice that moves security testing earlier in the Software Development Life Cycle (SDLC). Instead of waiting until deployment, security validation occurs immediately after code is committed.</p>
-      <pre><code>Traditional Pipeline          Shift-Left Pipeline
-
-Code                           Code
- │                              │
- ▼                              ▼
-Build                        Security Scan
- │                              │
- ▼                              ▼
-Test                          Build
- │                              │
- ▼                              ▼
-Deploy                        Testing
- │                              │
- ▼                              ▼
-Security Scan                 Deploy</code></pre>
+      <img src="/shift-left-vs-traditional-pipeline.png" alt="Side-by-side comparison of the traditional CI/CD pipeline, where security is checked at the end, versus the shift-left pipeline, where the Trivy security scan runs immediately after code is pushed — includes a callout on the vulnerability window and a summary of shift-left benefits" />
       <p>By shifting security closer to the developer, vulnerabilities are detected within minutes rather than days or weeks. Developers receive immediate feedback, reducing remediation costs while preventing insecure artifacts from ever reaching production.</p>
 
       <h2>Introducing Trivy</h2>
@@ -110,7 +81,6 @@ jobs:
       <p>Although the workflow is only a few lines long, it fundamentally changes the security posture of an engineering team. If Trivy detects a <strong>HIGH</strong> or <strong>CRITICAL</strong> vulnerability, the pipeline exits with a non-zero status code, causing the build to fail automatically. The vulnerable image never proceeds to deployment.</p>
 
       <h2>How the Workflow Operates</h2>
-      <img src="/trivy-security-workflow-diagram.svg" alt="Diagram of the GitHub Actions and Trivy CI/CD security workflow, showing the pipeline branching into a safe path that deploys to production and a failure path that blocks the pipeline when critical or high vulnerabilities are found" />
       <p>Instead of treating security as a manual approval process, the pipeline itself becomes the enforcement mechanism. Every commit is checked out, built, and scanned automatically — and only images with no critical or high findings are allowed to continue toward deployment.</p>
 
       <h2>Why This Approach Matters</h2>
@@ -174,6 +144,7 @@ jobs:
       <p>In today's fast-moving development environments, security should not be the final gate before deployment. It should be the very first quality check every commit must pass.</p>
       <p>The most secure software isn't the one that finds vulnerabilities in production — it's the one that never allows them to reach production in the first place.</p>
     `
+  
   },
   
   {
