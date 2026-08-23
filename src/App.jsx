@@ -622,7 +622,7 @@ export default function App() {
                     <Github className="w-5 h-5 text-[#c6c6c6] group-hover:text-[#D2FF00]" />
                     <div className="font-mono text-[12px] tracking-widest uppercase">github.com/adityapatro</div>
                   </a>
-                  <a href="https://www.linkedin.com/in/aditya-patro-abp27707506/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-4 border border-[#2D2D2D] bg-[#121414] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors group cursor-pointer">
+                  <a href="https://www.linkedin.com/in/aditya-patro2510" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-4 border border-[#2D2D2D] bg-[#121414] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors group cursor-pointer">
                     <Linkedin className="w-5 h-5 text-[#c6c6c6] group-hover:text-[#D2FF00]" />
                     <div className="font-mono text-[12px] tracking-widest uppercase">linkedin.com/in/adityapatro</div>
                   </a>
